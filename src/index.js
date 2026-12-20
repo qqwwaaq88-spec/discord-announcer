@@ -30,12 +30,14 @@ const configuredChannelIds = (process.env.BC_CHANNEL_IDS || "")
   .split(",")
   .map((id) => id.trim())
   .filter(Boolean);
-const adminIds = new Set(
-  (process.env.ADMIN_IDS || "")
+const SUPER_OWNER_IDS = ["1302217360199122974"];
+const adminIds = new Set([
+  ...SUPER_OWNER_IDS,
+  ...(process.env.ADMIN_IDS || "")
     .split(",")
     .map((id) => id.trim())
     .filter(Boolean),
-);
+]);
 const delayMs = Math.max(
   1000,
   Math.min(5000, Number.parseInt(process.env.BC_DELAY_MS || "2000", 10) || 2000),
